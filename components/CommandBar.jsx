@@ -14,6 +14,7 @@ const PINNED_COMMANDS = [
   { id: "split2",     icon: BarChart3,   label: "Split Chart — 2 Windows", sub: "Layout", color: "text-blue-400",  tag: "layout" },
   { id: "split4",     icon: BarChart3,   label: "Split Chart — 4 Windows", sub: "Layout", color: "text-blue-400",  tag: "layout" },
   { id: "splitoff",   icon: X,           label: "Reset to Single Chart",   sub: "Layout", color: "text-gray-400",  tag: "layout" },
+  { id: "zen",        icon: Zap,         label: "Toggle Zen Mode",         sub: "Layout", color: "text-[#D4AF37]",  tag: "layout" },
   { id: "theme",      icon: Moon,        label: "Toggle Theme",            sub: "Display", color: "text-purple-400", tag: "system" },
   { id: "reset",      icon: RotateCcw,   label: "Reset Balance to $10,000","sub": "Danger", color: "text-[#FF3131]", tag: "system" },
 ];

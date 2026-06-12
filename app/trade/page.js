@@ -178,6 +178,16 @@ export default function TradePage() {
   // Hotkeys
   useEffect(() => {
     const handleKeyDown = async (e) => {
+      if (e.key === 'Escape') {
+        setZenMode(prev => {
+          if (prev) {
+            e.preventDefault();
+            return false;
+          }
+          return prev;
+        });
+      }
+      if (cmdOpen) return;
       // Cmd+K to open Command Palette
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
@@ -190,7 +200,7 @@ export default function TradePage() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleFlashTrade]);
+  }, [handleFlashTrade, cmdOpen]);
 
   const handleAssetChange = (newAsset) => {
     const parts = newAsset.split(':');
@@ -206,6 +216,7 @@ export default function TradePage() {
       case "split2": setSplitMode("2"); break;
       case "split4": setSplitMode("4"); break;
       case "splitoff": setSplitMode(null); break;
+      case "zen": setZenMode(prev => !prev); break;
       case "theme": document.documentElement.classList.toggle("dark"); break;
       case "reset":
         if (user) {
@@ -325,7 +336,7 @@ export default function TradePage() {
         {/* COLUMN 2: CENTRAL OPERATIONS MATRIX (Chart + Health Stats + Positions) */}
         <div className={`
           ${(mobileTab === 'markets' || mobileTab === 'vault') ? 'flex' : 'hidden'}
-          md:flex md:col-start-2 flex-col gap-3 p-3 overflow-hidden h-full
+          md:flex ${zenMode ? 'md:col-start-1 md:col-span-3' : 'md:col-start-2'} flex-col gap-3 p-3 overflow-hidden h-full
         `}>
           {/* Top Panel: Chart (Takes 100% width of the center panel) */}
           <div className={`
